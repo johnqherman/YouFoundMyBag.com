@@ -36,9 +36,6 @@ export default function TermsPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-regal-navy-100/60 to-regal-navy-50/0 pointer-events-none" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-10 sm:pb-14 text-center">
           <div className="animate-slideUp">
-            <p className="text-sm font-medium tracking-widest uppercase text-regal-navy-500 mb-5">
-              Legal
-            </p>
             <h1 className="font-display text-4xl sm:text-5xl text-regal-navy-900 leading-[1.1] tracking-tight">
               Terms of Service
             </h1>

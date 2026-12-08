@@ -494,11 +494,6 @@ export default function ConversationPage() {
         <title>{conversationTitle}</title>
       </Helmet>
 
-      <div className="fixed inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute top-0 left-0 w-80 h-80 bg-gradient-to-br from-regal-navy-100/70 to-transparent rounded-full -translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-regal-navy-100/50 to-transparent rounded-full translate-x-1/3 translate-y-1/3" />
-      </div>
-
       <div className="relative max-w-4xl mx-auto w-full flex flex-col flex-1 min-h-0">
         <div className="shrink-0 bg-regal-navy-50/95 backdrop-blur-sm border-b border-regal-navy-200/70 pb-3 sm:pb-4 px-4 sm:px-6 pt-4 sm:pt-6">
           {!isFinderView ? (
@@ -524,9 +519,6 @@ export default function ConversationPage() {
             <div className="mb-2 sm:mb-4" />
           )}
 
-          <p className="hidden sm:block text-xs font-medium tracking-widest uppercase text-regal-navy-400 mb-1">
-            Conversation
-          </p>
           <h1 className="font-display text-xl sm:text-3xl md:text-4xl tracking-tight mb-2">
             <Twemoji>
               {formatBagDisplayName(
@@ -538,22 +530,13 @@ export default function ConversationPage() {
           </h1>
 
           <div className="flex flex-wrap items-center gap-3 text-sm text-regal-navy-600">
-            <span className="flex items-center gap-1.5">
-              <span
-                className={`w-2 h-2 rounded-full ${
-                  conversation.conversation.status === 'active'
-                    ? 'bg-medium-jungle-500'
-                    : conversation.conversation.status === 'resolved'
-                      ? 'bg-regal-navy-400'
-                      : 'bg-regal-navy-300'
-                }`}
-              />
-              <span className="text-xs font-medium tracking-widest uppercase text-regal-navy-500">
+            {conversation.conversation.status !== 'active' && (
+              <span className="badge badge-neutral">
                 {conversation.conversation.status === 'resolved'
                   ? 'Resolved'
-                  : 'Active'}
+                  : 'Archived'}
               </span>
-            </span>
+            )}
 
             <span className="hidden sm:flex items-center gap-1.5">
               <span

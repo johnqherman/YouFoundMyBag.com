@@ -142,7 +142,7 @@ export default function AuthVerifyPage() {
             {status === 'verifying' && (
               <>
                 <Helmet>
-                  <title>Verifying Access - YouFoundMyBag.com</title>
+                  <title>Signing In - YouFoundMyBag.com</title>
                 </Helmet>
                 <div className="flex justify-center mb-6">
                   <div className="relative w-16 h-16">
@@ -165,19 +165,16 @@ export default function AuthVerifyPage() {
                     </div>
                   </div>
                 </div>
-                <h1 className="font-display text-2xl text-regal-navy-900 mb-2">
-                  Verifying access
+                <h1 className="font-display text-2xl text-regal-navy-900">
+                  Signing you in&hellip;
                 </h1>
-                <p className="text-regal-navy-500 text-sm leading-relaxed">
-                  Checking your secure link&hellip;
-                </p>
               </>
             )}
 
             {status === 'success' && (
               <>
                 <Helmet>
-                  <title>Access Granted - YouFoundMyBag.com</title>
+                  <title>Signed In - YouFoundMyBag.com</title>
                 </Helmet>
                 <div className="flex justify-center mb-6">
                   <div className="w-16 h-16 rounded-full bg-medium-jungle-50 border border-medium-jungle-200 flex items-center justify-center">
@@ -196,7 +193,7 @@ export default function AuthVerifyPage() {
                   </div>
                 </div>
                 <h1 className="font-display text-2xl text-regal-navy-900 mb-2">
-                  Access granted
+                  Signed in
                 </h1>
                 <p className="text-regal-navy-500 text-sm leading-relaxed mb-6">
                   Redirecting you to your dashboard&hellip;

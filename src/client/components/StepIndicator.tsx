@@ -40,9 +40,6 @@ export default function StepIndicator({
                 title={name}
               >
                 <div className="relative flex items-center justify-center">
-                  {isActive && (
-                    <div className="absolute w-6 h-6 sm:w-5 sm:h-5 rounded-full bg-regal-navy-400/40 animate-ping" />
-                  )}
                   <div
                     className={`relative w-4 h-4 sm:w-3 sm:h-3 rounded-full transition-all duration-200 border-2 ${
                       isCompleted

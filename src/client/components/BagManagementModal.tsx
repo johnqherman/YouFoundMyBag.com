@@ -735,7 +735,7 @@ export default function BagManagementModal({
             </div>
 
             <div className="space-y-4 sm:space-y-6">
-                <div className="qr-code-container flex justify-center p-4 sm:p-8 bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl sm:rounded-2xl border-2 border-slate-200">
+                <div className="qr-code-container flex justify-center p-4 sm:p-8 bg-slate-50 rounded-xl sm:rounded-2xl border-2 border-slate-200">
                   <BrandedQRCode
                     url={qrUrl}
                     size={320}
@@ -771,7 +771,7 @@ export default function BagManagementModal({
                     QR Style{' '}
                     {isFree && (
                       <span className="ml-1 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold bg-saffron-100 text-saffron-800 border border-saffron-300 normal-case tracking-normal">
-                        ✦ Pro
+                        Pro
                       </span>
                     )}
                   </label>
@@ -1042,7 +1042,7 @@ export default function BagManagementModal({
                   Owner Name for This Bag{' '}
                   {isFree && (
                     <span className="ml-1 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold bg-saffron-100 text-saffron-800 border border-saffron-300 normal-case tracking-normal">
-                      ✦ Pro
+                      Pro
                     </span>
                   )}
                 </label>
@@ -2374,7 +2374,7 @@ export default function BagManagementModal({
           className="modal-container bg-white sm:rounded-2xl shadow-2xl w-full h-full sm:h-[90vh] sm:max-w-6xl flex flex-col md:grid md:grid-cols-[280px_1fr] overflow-hidden animate-slideUp"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="modal-sidebar md:hidden bg-gradient-to-r from-slate-800 to-slate-900 px-4 py-4 flex items-center justify-between shrink-0">
+          <div className="modal-sidebar md:hidden bg-slate-900 px-4 py-4 flex items-center justify-between shrink-0">
             <div className="flex-1 min-w-0">
               <h1 className="text-lg font-bold text-white truncate">
                 {bag.bag_name || 'Bag Settings'}
@@ -2435,7 +2435,7 @@ export default function BagManagementModal({
             </div>
           )}
 
-          <nav className="modal-sidebar hidden md:flex bg-gradient-to-b from-slate-800 to-slate-900 border-r border-white/10 py-8 flex-col overflow-y-auto">
+          <nav className="modal-sidebar hidden md:flex bg-slate-900 border-r border-white/10 py-8 flex-col overflow-y-auto">
             <div className="px-6 pb-8 border-b border-white/10 mb-6">
               <h1 className="text-2xl font-bold text-white mb-2 tracking-tight">
                 Bag Settings

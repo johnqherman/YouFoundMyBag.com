@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import {
   SecureIcon,
   QRCodeIcon,
@@ -130,8 +129,6 @@ function LuggageTagVisual() {
               <div className="h-2 bg-regal-navy-100 rounded-full w-1/2" />
             </div>
           </div>
-
-          <div className="landing-tag-glow absolute -inset-4 bg-regal-navy-200/40 rounded-3xl blur-2xl -z-10" />
         </div>
       </div>
     </div>
@@ -258,33 +255,14 @@ const steps = [
 
 function StepItem({
   step,
-  index,
   illustration,
 }: {
   step: (typeof steps)[0];
-  index: number;
   illustration: ReactNode;
 }) {
-  const { ref, isVisible } = useScrollReveal<HTMLDivElement>(0.6);
-  const delay = index * 160;
-
   return (
-    <div
-      ref={ref}
-      className="relative flex items-start gap-6 sm:gap-10"
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'none' : 'translateY(36px)',
-        transition: `opacity 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms, transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms`,
-      }}
-    >
-      <span
-        className="relative z-10 text-6xl sm:text-7xl font-display leading-none text-regal-navy-100 select-none shrink-0 w-[4.5rem] sm:w-[5.5rem] text-center bg-white py-1"
-        style={{
-          transform: isVisible ? 'scale(1)' : 'scale(0.72)',
-          transition: `transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay + 80}ms`,
-        }}
-      >
+    <div className="relative flex items-start gap-6 sm:gap-10">
+      <span className="relative z-10 text-6xl sm:text-7xl font-display leading-none text-regal-navy-100 select-none shrink-0 w-[4.5rem] sm:w-[5.5rem] text-center bg-white py-1">
         {step.number}
       </span>
       <div className="pt-1 sm:pt-2 flex-1">
@@ -305,7 +283,7 @@ const features = [
     icon: <SecureIcon />,
     title: 'Privacy-first',
     description:
-      'Your personal information is never shared with finders. Communication happens through our secure relay. Your email, phone, and identity stay hidden.',
+      'Your personal information is never shared with finders. They message you through the site, and your email, phone, and identity stay hidden.',
   },
   {
     icon: <QRCodeIcon />,
@@ -321,34 +299,11 @@ const features = [
   },
 ];
 
-function FeatureItem({
-  feature,
-  index,
-}: {
-  feature: (typeof features)[0];
-  index: number;
-}) {
-  const { ref, isVisible } = useScrollReveal<HTMLDivElement>(0.6);
-  const delay = index * 140;
-
+function FeatureItem({ feature }: { feature: (typeof features)[0] }) {
   return (
-    <div
-      ref={ref}
-      className="flex flex-col sm:flex-row items-start gap-6 sm:gap-12 py-10 sm:py-14 first:pt-0 last:pb-0"
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'none' : 'translateY(28px)',
-        transition: `opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms`,
-      }}
-    >
+    <div className="flex flex-col sm:flex-row items-start gap-6 sm:gap-12 py-10 sm:py-14 first:pt-0 last:pb-0">
       <div className="sm:w-2/5">
-        <div
-          className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-white text-regal-navy-700 border border-regal-navy-100 mb-3"
-          style={{
-            transform: isVisible ? 'scale(1)' : 'scale(0.6)',
-            transition: `transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay + 60}ms`,
-          }}
-        >
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-white text-regal-navy-700 border border-regal-navy-100 mb-3">
           {feature.icon}
         </div>
         <h3 className="text-xl font-semibold text-regal-navy-900">
@@ -365,31 +320,17 @@ function FeatureItem({
 }
 
 function PrivacySection() {
-  const { ref: headingRef, isVisible: headingVisible } =
-    useScrollReveal<HTMLDivElement>(0.6);
-
   return (
     <section className="bg-regal-navy-50">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-        <div
-          ref={headingRef}
-          className="text-center mb-14 sm:mb-20"
-          style={{
-            opacity: headingVisible ? 1 : 0,
-            transform: headingVisible ? 'none' : 'translateY(20px)',
-            transition: 'opacity 0.6s ease, transform 0.6s ease',
-          }}
-        >
+        <div className="text-center mb-14 sm:mb-20">
           <h2 className="font-display text-3xl sm:text-4xl text-regal-navy-900 tracking-tight">
             Built around your privacy
           </h2>
-          <p className="mt-3 text-regal-navy-600 text-lg max-w-xl mx-auto">
-            Your security isn&apos;t a feature, it&apos;s the foundation.
-          </p>
         </div>
         <div className="divide-y divide-regal-navy-200/60">
-          {features.map((feature, index) => (
-            <FeatureItem key={feature.title} feature={feature} index={index} />
+          {features.map((feature) => (
+            <FeatureItem key={feature.title} feature={feature} />
           ))}
         </div>
       </div>
@@ -398,51 +339,26 @@ function PrivacySection() {
 }
 
 function HowItWorksSection() {
-  const { ref: headingRef, isVisible: headingVisible } =
-    useScrollReveal<HTMLDivElement>(0.4);
-  const { ref: stepsContainerRef, isVisible: stepsContainerVisible } =
-    useScrollReveal<HTMLDivElement>(0.35);
-
   return (
     <section
       id="how-it-works"
       className="bg-white border-y border-regal-navy-200/60"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-        <div
-          ref={headingRef}
-          className="text-center mb-14 sm:mb-20"
-          style={{
-            opacity: headingVisible ? 1 : 0,
-            transform: headingVisible ? 'none' : 'translateY(20px)',
-            transition: 'opacity 0.6s ease, transform 0.6s ease',
-          }}
-        >
+        <div className="text-center mb-14 sm:mb-20">
           <h2 className="font-display text-3xl sm:text-4xl text-regal-navy-900 tracking-tight">
             How it works
           </h2>
-          <p className="mt-3 text-regal-navy-600 text-lg max-w-xl mx-auto">
-            Three simple steps to protect your belongings.
-          </p>
         </div>
-        <div
-          ref={stepsContainerRef}
-          className="relative space-y-12 sm:space-y-16"
-        >
+        <div className="relative space-y-12 sm:space-y-16">
           <div
-            className="absolute left-[2.25rem] sm:left-[2.75rem] top-0 border-l border-dashed border-regal-navy-200"
+            className="absolute left-[2.25rem] sm:left-[2.75rem] top-0 h-[85%] border-l border-dashed border-regal-navy-200"
             aria-hidden="true"
-            style={{
-              height: stepsContainerVisible ? '85%' : '0%',
-              transition:
-                'height 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 150ms',
-            }}
           />
           {steps.map((step, index) => (
             <StepItem
               key={step.number}
               step={step}
-              index={index}
               illustration={stepIllustrations[index]}
             />
           ))}
@@ -464,9 +380,6 @@ export default function LandingPage() {
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
-  const { ref: openSourceRef, isVisible: openSourceVisible } =
-    useScrollReveal<HTMLDivElement>(0.4);
-
   return (
     <div className="min-h-screen bg-regal-navy-50 text-regal-navy-900">
       <Helmet>
@@ -480,9 +393,6 @@ export default function LandingPage() {
           <div className="animate-slideUp">
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-16">
               <div className="flex-1 text-center lg:text-left">
-                <p className="text-sm font-medium tracking-widest uppercase text-regal-navy-500 mb-5">
-                  Privacy-first lost &amp; found
-                </p>
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-regal-navy-900 leading-[1.1] tracking-tight">
                   Reunite with your{' '}
                   <span className="text-regal-navy-600">lost belongings</span>{' '}
@@ -519,22 +429,13 @@ export default function LandingPage() {
       <PrivacySection />
 
       <section className="bg-white border-t border-regal-navy-200/60">
-        <div
-          ref={openSourceRef}
-          className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center"
-          style={{
-            opacity: openSourceVisible ? 1 : 0,
-            transform: openSourceVisible ? 'none' : 'translateY(28px)',
-            transition: 'opacity 0.6s ease, transform 0.6s ease',
-          }}
-        >
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
           <h2 className="font-display text-2xl sm:text-4xl text-regal-navy-900 tracking-tight">
-            Open source. Auditable. Yours.
+            Open source
           </h2>
           <p className="mt-5 text-regal-navy-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Every line of code is publicly auditable. We don&apos;t store what
-            we don&apos;t need, and we never sell your data. Your trust is
-            earned, not assumed.
+            The code is public on GitHub. We store only what&apos;s needed and
+            never sell your data.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
             <Link

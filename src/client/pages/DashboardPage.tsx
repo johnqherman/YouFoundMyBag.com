@@ -451,9 +451,6 @@ export default function DashboardPage() {
           <div className="animate-slideUp">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
               <div>
-                <p className="text-sm font-medium tracking-widest uppercase text-regal-navy-500 mb-3">
-                  Your Account
-                </p>
                 <h1 className="font-display text-3xl sm:text-4xl text-regal-navy-900 tracking-tight">
                   Your Dashboard
                 </h1>
@@ -471,7 +468,7 @@ export default function DashboardPage() {
                         : 'badge-neutral'
                     }`}
                   >
-                    {dashboardData.plan.plan === 'pro' ? '✦ Pro' : 'Free Plan'}
+                    {dashboardData.plan.plan === 'pro' ? 'Pro' : 'Free Plan'}
                   </span>
                   <span className="text-sm text-regal-navy-500">
                     {dashboardData.bags.length}/{dashboardData.plan.bagLimit}{' '}

@@ -4,6 +4,7 @@ import {
   QRCodeIcon,
   SecureIcon,
   EyeOffIcon,
+  PrivacyIcon,
   HashtagIcon,
   CodeBracketsIcon,
   BotAgentIcon,
@@ -11,7 +12,6 @@ import {
   CameraScanIcon,
   PaletteIcon,
   MailIcon,
-  InboxTrayIcon,
   CheckIcon,
   CrossIcon,
   ChevronRightIcon,
@@ -21,28 +21,7 @@ import {
   TelegramIcon,
   SignalIcon,
 } from '../components/icons/AppIcons.js';
-import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import Twemoji from '../components/Twemoji.js';
-
-function FingerprintIcon() {
-  return (
-    <svg
-      className="w-6 h-6"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 018 4" />
-      <path d="M5 19.5C5.5 18 6 15 6 12c0-3.5 2.5-6 6-6 1 0 2 .2 2.8.6" />
-      <path d="M17.6 9.4C18.5 10.1 19 11 19 12c0 5-3.5 7.5-5 8.5" />
-      <path d="M12 10a2 2 0 00-2 2c0 3-1.5 5-2.5 6.5" />
-      <path d="M14 12c0 2-1 3.5-2 5" />
-    </svg>
-  );
-}
 
 const qrFeatures = [
   {
@@ -58,10 +37,10 @@ const qrFeatures = [
       'Any modern smartphone camera can scan the code, no special app required.',
   },
   {
-    icon: <FingerprintIcon />,
-    title: 'Unique short IDs',
+    icon: <HashtagIcon />,
+    title: 'Short link',
     description:
-      'Every tag gets a unique 6-character ID that maps to a short, memorable URL.',
+      "Every tag has a short link you can write down if you can't print the code.",
   },
   {
     icon: <PaletteIcon label="Customization" />,
@@ -73,8 +52,8 @@ const qrFeatures = [
 ];
 
 const privacyFeatures = [
-  { icon: <EyeOffIcon />, text: 'Two-way anonymous messaging' },
-  { icon: <HashtagIcon />, text: 'Encrypted in transit and at rest' },
+  { icon: <MessageIcon />, text: 'Two-way anonymous messaging' },
+  { icon: <PrivacyIcon />, text: 'Encrypted in transit and at rest' },
   { icon: <SecureIcon />, text: "We store only what's necessary" },
   { icon: <EyeOffIcon />, text: 'No tracking. No ads. No data selling.' },
   { icon: <CodeBracketsIcon />, text: 'Open source and publicly auditable' },
@@ -113,7 +92,7 @@ const dashboardFeatures: { text: string; pro?: boolean }[] = [
 
 const emailFeatures = [
   'Instant alerts when someone finds your item',
-  'Magic link access: one click to respond',
+  'Sign in from the email, no password',
   'Granular email preferences',
   'Unsubscribe anytime',
 ];
@@ -125,25 +104,9 @@ const comparisonRows = [
   { label: 'Finder page branding', free: 'YouFoundMyBag', pro: 'No branding' },
 ];
 
-function QrFeatureCard({
-  feature,
-  index,
-  isVisible,
-}: {
-  feature: (typeof qrFeatures)[0];
-  index: number;
-  isVisible: boolean;
-}) {
-  const delay = index * 120;
+function QrFeatureCard({ feature }: { feature: (typeof qrFeatures)[0] }) {
   return (
-    <div
-      className="bg-white border border-regal-navy-200/60 rounded-xl p-6 shadow-soft"
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'none' : 'translateY(28px)',
-        transition: `opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms`,
-      }}
-    >
+    <div className="bg-white border border-regal-navy-200/60 rounded-xl p-6 shadow-soft">
       <div className="flex items-start gap-4">
         <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-regal-navy-50 text-regal-navy-700 border border-regal-navy-100 shrink-0">
           {feature.icon}
@@ -153,7 +116,7 @@ function QrFeatureCard({
             {feature.title}
             {feature.pro && (
               <span className="bg-medium-jungle-100 text-medium-jungle-700 text-xs font-medium px-2 py-0.5 rounded-full">
-                ✦ Pro
+                Pro
               </span>
             )}
           </h3>
@@ -168,23 +131,11 @@ function QrFeatureCard({
 
 function PrivacyFeatureItem({
   feature,
-  index,
-  isVisible,
 }: {
   feature: (typeof privacyFeatures)[0];
-  index: number;
-  isVisible: boolean;
 }) {
-  const delay = index * 80;
   return (
-    <div
-      className="flex items-start gap-3"
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'none' : 'translateY(28px)',
-        transition: `opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms`,
-      }}
-    >
+    <div className="flex items-start gap-3">
       <span className="mt-0.5 text-medium-jungle-400 shrink-0">
         {feature.icon}
       </span>
@@ -195,25 +146,9 @@ function PrivacyFeatureItem({
   );
 }
 
-function MessagingFeatureItem({
-  feature,
-  index,
-  isVisible,
-}: {
-  feature: string;
-  index: number;
-  isVisible: boolean;
-}) {
-  const delay = index * 80;
+function MessagingFeatureItem({ feature }: { feature: string }) {
   return (
-    <li
-      className="flex items-start gap-3 text-sm"
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'none' : 'translateY(28px)',
-        transition: `opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms`,
-      }}
-    >
+    <li className="flex items-start gap-3 text-sm">
       <span className="mt-0.5 text-medium-jungle-500 shrink-0">
         <CheckIcon />
       </span>
@@ -224,23 +159,11 @@ function MessagingFeatureItem({
 
 function ContactChannelItem({
   channel,
-  index,
-  isVisible,
 }: {
   channel: (typeof contactChannels)[0];
-  index: number;
-  isVisible: boolean;
 }) {
-  const delay = index * 80;
   return (
-    <div
-      className="bg-white border border-dashed border-regal-navy-200 rounded-xl p-4 flex items-center gap-3"
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'none' : 'translateY(28px)',
-        transition: `opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms`,
-      }}
-    >
+    <div className="bg-white border border-dashed border-regal-navy-200 rounded-xl p-4 flex items-center gap-3">
       <span className="brand-icon-lg text-regal-navy-400">{channel.icon}</span>
       <div>
         <span className="text-sm font-medium text-regal-navy-500">
@@ -253,23 +176,11 @@ function ContactChannelItem({
 
 function DashboardFeatureItem({
   feature,
-  index,
-  isVisible,
 }: {
   feature: (typeof dashboardFeatures)[0];
-  index: number;
-  isVisible: boolean;
 }) {
-  const delay = index * 80;
   return (
-    <li
-      className="flex items-start gap-3 text-sm"
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'none' : 'translateY(28px)',
-        transition: `opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms`,
-      }}
-    >
+    <li className="flex items-start gap-3 text-sm">
       <span className="mt-0.5 text-medium-jungle-500 shrink-0">
         <CheckIcon />
       </span>
@@ -277,7 +188,7 @@ function DashboardFeatureItem({
         {feature.text}
         {feature.pro && (
           <span className="bg-medium-jungle-100 text-medium-jungle-700 text-xs font-medium px-2 py-0.5 rounded-full">
-            ✦ Pro
+            Pro
           </span>
         )}
       </span>
@@ -285,25 +196,9 @@ function DashboardFeatureItem({
   );
 }
 
-function EmailFeatureItem({
-  feature,
-  index,
-  isVisible,
-}: {
-  feature: string;
-  index: number;
-  isVisible: boolean;
-}) {
-  const delay = index * 80;
+function EmailFeatureItem({ feature }: { feature: string }) {
   return (
-    <li
-      className="flex items-start gap-3 text-sm"
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'none' : 'translateY(28px)',
-        transition: `opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms`,
-      }}
-    >
+    <li className="flex items-start gap-3 text-sm">
       <span className="mt-0.5 text-medium-jungle-500 shrink-0">
         <CheckIcon />
       </span>
@@ -314,24 +209,13 @@ function EmailFeatureItem({
 
 function ComparisonRow({
   row,
-  index,
   isLast,
-  isVisible,
 }: {
   row: (typeof comparisonRows)[0];
-  index: number;
   isLast: boolean;
-  isVisible: boolean;
 }) {
-  const delay = index * 60;
   return (
-    <tr
-      className={!isLast ? 'border-b border-regal-navy-100' : ''}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transition: `opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms`,
-      }}
-    >
+    <tr className={!isLast ? 'border-b border-regal-navy-100' : ''}>
       <td className="py-4 pr-4 pl-4 sm:pl-0 text-regal-navy-700 font-medium">
         {row.label}
       </td>
@@ -370,29 +254,6 @@ function ComparisonRow({
 }
 
 export default function FeaturesPage() {
-  const { ref: qrHeadingRef, isVisible: qrHeadingVisible } =
-    useScrollReveal<HTMLDivElement>(0.6);
-  const { ref: privacySectionRef, isVisible: privacySectionVisible } =
-    useScrollReveal<HTMLDivElement>(0.2);
-  const { ref: messagingSectionRef, isVisible: messagingSectionVisible } =
-    useScrollReveal<HTMLDivElement>(0.2);
-  const { ref: contactHeadingRef, isVisible: contactHeadingVisible } =
-    useScrollReveal<HTMLDivElement>(0.6);
-  const { ref: dashboardSectionRef, isVisible: dashboardSectionVisible } =
-    useScrollReveal<HTMLDivElement>(0.2);
-  const { ref: emailSectionRef, isVisible: emailSectionVisible } =
-    useScrollReveal<HTMLDivElement>(0.2);
-  const { ref: comparisonHeadingRef, isVisible: comparisonHeadingVisible } =
-    useScrollReveal<HTMLDivElement>(0.6);
-  const { ref: ctaRef, isVisible: ctaVisible } =
-    useScrollReveal<HTMLDivElement>(0.4);
-
-  const fadeUp = (visible: boolean, delay = 0) => ({
-    opacity: visible ? 1 : 0,
-    transform: visible ? 'none' : 'translateY(20px)',
-    transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
-  });
-
   return (
     <div className="min-h-screen bg-regal-navy-50 text-regal-navy-900">
       <Helmet>
@@ -407,9 +268,6 @@ export default function FeaturesPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-regal-navy-100/60 to-regal-navy-50/0 pointer-events-none" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-10 sm:pb-14 text-center">
           <div className="animate-slideUp">
-            <p className="text-sm font-medium tracking-widest uppercase text-regal-navy-500 mb-5">
-              Features
-            </p>
             <h1 className="font-display text-4xl sm:text-5xl text-regal-navy-900 leading-[1.1] tracking-tight">
               Privacy-first QR tags for lost item recovery.
             </h1>
@@ -423,61 +281,31 @@ export default function FeaturesPage() {
 
       <section className="bg-white border-y border-regal-navy-200/60">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div
-            ref={qrHeadingRef}
-            className="text-center mb-14 sm:mb-20"
-            style={fadeUp(qrHeadingVisible)}
-          >
+          <div className="text-center mb-14 sm:mb-20">
             <h2 className="font-display text-3xl sm:text-4xl text-regal-navy-900 tracking-tight">
-              Smart QR codes
+              QR codes
             </h2>
-            <p className="mt-3 text-regal-navy-600 text-lg max-w-xl mx-auto">
-              No app. No friction. Just scan and connect.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {qrFeatures.map((feature, index) => (
-              <QrFeatureCard
-                key={feature.title}
-                feature={feature}
-                index={index}
-                isVisible={qrHeadingVisible}
-              />
+            {qrFeatures.map((feature) => (
+              <QrFeatureCard key={feature.title} feature={feature} />
             ))}
           </div>
         </div>
       </section>
 
       <section className="bg-regal-navy-50">
-        <div
-          ref={privacySectionRef}
-          className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24"
-        >
-          <div
-            className="text-center mb-14 sm:mb-20"
-            style={fadeUp(privacySectionVisible)}
-          >
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white border border-regal-navy-200 text-regal-navy-700 mb-5">
-              <SecureIcon />
-            </div>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+          <div className="text-center mb-14 sm:mb-20">
             <h2 className="font-display text-3xl sm:text-4xl text-regal-navy-900 tracking-tight">
               Privacy &amp; security at every layer
             </h2>
-            <p className="mt-3 text-regal-navy-600 text-lg max-w-xl mx-auto">
-              Your security isn&apos;t a feature, it&apos;s the foundation
-              everything is built on.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 max-w-3xl mx-auto">
-            {privacyFeatures.map((feature, index) => (
-              <PrivacyFeatureItem
-                key={feature.text}
-                feature={feature}
-                index={index}
-                isVisible={privacySectionVisible}
-              />
+            {privacyFeatures.map((feature) => (
+              <PrivacyFeatureItem key={feature.text} feature={feature} />
             ))}
           </div>
         </div>
@@ -485,14 +313,8 @@ export default function FeaturesPage() {
 
       <section className="bg-white border-y border-regal-navy-200/60">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div
-            ref={messagingSectionRef}
-            className="flex flex-col lg:flex-row items-start gap-12 lg:gap-16"
-          >
-            <div className="lg:w-2/5" style={fadeUp(messagingSectionVisible)}>
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white border border-regal-navy-200 shadow-soft text-regal-navy-700 mb-5">
-                <MessageIcon />
-              </div>
+          <div className="flex flex-col lg:flex-row items-start gap-12 lg:gap-16">
+            <div className="lg:w-2/5">
               <h2 className="font-display text-3xl sm:text-4xl text-regal-navy-900 tracking-tight">
                 Secure messaging
               </h2>
@@ -504,13 +326,8 @@ export default function FeaturesPage() {
             </div>
             <div className="lg:w-3/5">
               <ul className="space-y-4">
-                {messagingFeatures.map((feature, index) => (
-                  <MessagingFeatureItem
-                    key={feature}
-                    feature={feature}
-                    index={index}
-                    isVisible={messagingSectionVisible}
-                  />
+                {messagingFeatures.map((feature) => (
+                  <MessagingFeatureItem key={feature} feature={feature} />
                 ))}
               </ul>
             </div>
@@ -520,16 +337,9 @@ export default function FeaturesPage() {
 
       <section className="bg-regal-navy-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div
-            ref={contactHeadingRef}
-            className="text-center mb-12 sm:mb-16"
-            style={fadeUp(contactHeadingVisible)}
-          >
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white border border-regal-navy-200 shadow-soft text-regal-navy-700 mb-5">
-              <MessageIcon />
-            </div>
+          <div className="text-center mb-12 sm:mb-16">
             <h2 className="font-display text-3xl sm:text-4xl text-regal-navy-900 tracking-tight">
-              Stay reachable. Stay anonymous.
+              How finders reach you
             </h2>
             <p className="mt-3 text-regal-navy-600 text-lg max-w-xl mx-auto">
               When someone finds your bag, they can message you directly. No
@@ -607,21 +417,16 @@ export default function FeaturesPage() {
 
           <div className="flex items-center gap-4 my-10 max-w-3xl mx-auto">
             <div className="flex-1 h-px bg-regal-navy-200/60" />
-            <p className="text-xs font-medium tracking-widest uppercase text-regal-navy-400 whitespace-nowrap">
-              Or share a direct contact - your info will be visible to finders
+            <p className="text-sm text-regal-navy-500 text-center">
+              Or share a direct contact. Finders will see it.
             </p>
             <div className="flex-1 h-px bg-regal-navy-200/60" />
           </div>
 
           <div className="max-w-3xl mx-auto">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {contactChannels.map((channel, index) => (
-                <ContactChannelItem
-                  key={channel.name}
-                  channel={channel}
-                  index={index}
-                  isVisible={contactHeadingVisible}
-                />
+              {contactChannels.map((channel) => (
+                <ContactChannelItem key={channel.name} channel={channel} />
               ))}
               <div className="bg-regal-navy-50 border border-dashed border-regal-navy-200 rounded-xl p-4 flex items-center gap-3">
                 <span className="text-regal-navy-300">
@@ -638,31 +443,19 @@ export default function FeaturesPage() {
 
       <section className="bg-white border-y border-regal-navy-200/60">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div
-            ref={dashboardSectionRef}
-            className="flex flex-col lg:flex-row items-start gap-12 lg:gap-16"
-          >
-            <div className="lg:w-2/5" style={fadeUp(dashboardSectionVisible)}>
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white border border-regal-navy-200 shadow-soft text-regal-navy-700 mb-5">
-                <InboxTrayIcon />
-              </div>
+          <div className="flex flex-col lg:flex-row items-start gap-12 lg:gap-16">
+            <div className="lg:w-2/5">
               <h2 className="font-display text-3xl sm:text-4xl text-regal-navy-900 tracking-tight">
                 Dashboard &amp; management
               </h2>
               <p className="mt-3 text-regal-navy-600 text-base leading-relaxed">
-                All your tags and conversations in one place, simple to manage
-                and always under your control.
+                All your tags and conversations in one place.
               </p>
             </div>
             <div className="lg:w-3/5">
               <ul className="space-y-4">
-                {dashboardFeatures.map((feature, index) => (
-                  <DashboardFeatureItem
-                    key={feature.text}
-                    feature={feature}
-                    index={index}
-                    isVisible={dashboardSectionVisible}
-                  />
+                {dashboardFeatures.map((feature) => (
+                  <DashboardFeatureItem key={feature.text} feature={feature} />
                 ))}
               </ul>
             </div>
@@ -672,30 +465,16 @@ export default function FeaturesPage() {
 
       <section className="bg-regal-navy-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div
-            ref={emailSectionRef}
-            className="flex flex-col lg:flex-row items-start gap-12 lg:gap-16"
-          >
-            <div className="lg:w-2/5" style={fadeUp(emailSectionVisible)}>
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white border border-regal-navy-200 shadow-soft text-regal-navy-700 mb-5">
-                <MailIcon />
-              </div>
+          <div className="flex flex-col lg:flex-row items-start gap-12 lg:gap-16">
+            <div className="lg:w-2/5">
               <h2 className="font-display text-3xl sm:text-4xl text-regal-navy-900 tracking-tight">
                 Email notifications
               </h2>
-              <p className="mt-3 text-regal-navy-600 text-base leading-relaxed">
-                Stay informed without staying glued to a screen.
-              </p>
             </div>
             <div className="lg:w-3/5">
               <ul className="space-y-4">
-                {emailFeatures.map((feature, index) => (
-                  <EmailFeatureItem
-                    key={feature}
-                    feature={feature}
-                    index={index}
-                    isVisible={emailSectionVisible}
-                  />
+                {emailFeatures.map((feature) => (
+                  <EmailFeatureItem key={feature} feature={feature} />
                 ))}
               </ul>
             </div>
@@ -705,11 +484,7 @@ export default function FeaturesPage() {
 
       <section className="bg-white border-y border-regal-navy-200/60">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div
-            ref={comparisonHeadingRef}
-            className="text-center mb-12"
-            style={fadeUp(comparisonHeadingVisible)}
-          >
+          <div className="text-center mb-12">
             <h2 className="font-display text-3xl sm:text-4xl text-regal-navy-900 tracking-tight">
               Free vs Pro
             </h2>
@@ -730,7 +505,7 @@ export default function FeaturesPage() {
                     Free
                   </th>
                   <th className="text-center font-semibold text-regal-navy-900 py-4 px-4 pl-4 sm:pr-0 w-[30%]">
-                    ✦ Pro
+                    Pro
                   </th>
                 </tr>
               </thead>
@@ -739,9 +514,7 @@ export default function FeaturesPage() {
                   <ComparisonRow
                     key={row.label}
                     row={row}
-                    index={i}
                     isLast={i === comparisonRows.length - 1}
-                    isVisible={comparisonHeadingVisible}
                   />
                 ))}
               </tbody>
@@ -761,13 +534,9 @@ export default function FeaturesPage() {
       </section>
 
       <section className="bg-regal-navy-50">
-        <div
-          ref={ctaRef}
-          className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center"
-          style={fadeUp(ctaVisible)}
-        >
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
           <h2 className="font-display text-2xl sm:text-4xl text-regal-navy-900 tracking-tight">
-            Ready to protect what matters?
+            Create a tag
           </h2>
           <p className="mt-5 text-regal-navy-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             Create your first QR tag in seconds. No account required. Your

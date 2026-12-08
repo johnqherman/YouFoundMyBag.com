@@ -483,7 +483,7 @@ export default function AccountSettingsModal({
                     <span className="text-sm text-regal-navy-600">Plan</span>
                     {isPro ? (
                       <span className="badge bg-saffron-100 text-saffron-800 border border-saffron-300">
-                        ✦ Pro
+                        Pro
                       </span>
                     ) : (
                       <span className="badge badge-neutral">Free</span>

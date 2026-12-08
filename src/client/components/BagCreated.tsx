@@ -93,17 +93,9 @@ export default function BagCreated({
                 <AlertIcon color="currentColor" />
               </span>
               <div className="text-left">
-                <p className="font-semibold mb-2">
-                  Important: Save this information!
-                </p>
                 <p className="text-sm leading-relaxed">
-                  <strong>
-                    Print the QR code <em>or</em> write down the short link
-                    above.
-                  </strong>
-                  <br />
-                  Either works! If you can&apos;t print the QR code, make sure
-                  to write down the link so a finder can safely contact you.
+                  Print the QR code or write down the link. A finder needs one
+                  of them to reach you.
                 </p>
               </div>
             </div>

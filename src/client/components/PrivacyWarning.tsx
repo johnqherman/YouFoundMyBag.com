@@ -1,4 +1,4 @@
-import Twemoji from './Twemoji.js';
+import { AlertIcon } from './icons/AppIcons.js';
 import type { PrivacyWarningProps } from '../types/index.js';
 
 export default function PrivacyWarning({
@@ -18,7 +18,9 @@ export default function PrivacyWarning({
 
   return (
     <div className={baseClasses}>
-      <Twemoji className="text-base">💡</Twemoji>
+      <span className="shrink-0">
+        <AlertIcon color="currentColor" />
+      </span>
       <span>{message}</span>
     </div>
   );

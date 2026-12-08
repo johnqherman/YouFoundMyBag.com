@@ -135,15 +135,12 @@ export default function PricingPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-regal-navy-100/60 to-regal-navy-50/0 pointer-events-none" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-10 sm:pb-14 text-center">
           <div className="animate-slideUp">
-            <p className="text-sm font-medium tracking-widest uppercase text-regal-navy-500 mb-5">
-              Pricing
-            </p>
             <h1 className="font-display text-4xl sm:text-5xl text-regal-navy-900 leading-[1.1] tracking-tight">
               Start free. Upgrade when you need more.
             </h1>
             <p className="mt-5 text-lg text-regal-navy-600 max-w-2xl mx-auto leading-relaxed">
               One tag is all most people need. When you&apos;re ready for more,
-              Pro gives you custom QR codes, more tags, and room to grow.
+              Pro gives you custom QR codes and more tags.
             </p>
 
             <div className="mt-10 inline-flex items-center gap-3 bg-white border border-regal-navy-200 rounded-full px-1.5 py-1.5 shadow-soft billing-toggle">
@@ -282,7 +279,7 @@ export default function PricingPage() {
             <div className="relative bg-regal-navy-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col shadow-soft-lg">
               <div className="mb-6">
                 <h2 className="text-lg font-semibold text-regal-navy-200 mb-1">
-                  ✦ Pro
+                  Pro
                 </h2>
                 <p className="text-regal-navy-400 text-sm">
                   For frequent travelers & multiple items
@@ -380,9 +377,6 @@ export default function PricingPage() {
             <h2 className="font-display text-3xl sm:text-4xl text-regal-navy-900 tracking-tight">
               Compare plans
             </h2>
-            <p className="mt-3 text-regal-navy-600 text-lg">
-              See what&apos;s included at a glance.
-            </p>
           </div>
 
           <div className="overflow-x-auto -mx-4 sm:mx-0">
@@ -396,7 +390,7 @@ export default function PricingPage() {
                     Free
                   </th>
                   <th className="text-center font-semibold text-regal-navy-900 py-4 px-4 pl-4 sm:pr-0 w-[30%]">
-                    ✦ Pro
+                    Pro
                   </th>
                 </tr>
               </thead>
@@ -430,7 +424,7 @@ export default function PricingPage() {
       <section className="bg-regal-navy-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
           <h2 className="font-display text-2xl sm:text-4xl text-regal-navy-900 tracking-tight">
-            Protect what matters to you.
+            Create a tag
           </h2>
           <p className="mt-5 text-regal-navy-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             Create your first QR tag in seconds. No account required. Your
