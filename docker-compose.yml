@@ -1,5 +1,6 @@
 services:
   app:
+    image: ghcr.io/johnqherman/youfoundmybag:latest
     build:
       context: .
       args:

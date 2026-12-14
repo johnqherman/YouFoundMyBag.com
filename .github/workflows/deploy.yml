@@ -5,8 +5,36 @@ on:
     branches: [master]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/johnqherman/youfoundmybag
+
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and push image
+        env:
+          DOCKER_CONFIG: ${{ runner.temp }}/docker
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STRIPE_PUBLISHABLE_KEY: ${{ secrets.STRIPE_PUBLISHABLE_KEY }}
+          CLOUDFLARE_TURNSTILE_SITE_KEY: ${{ secrets.CLOUDFLARE_TURNSTILE_SITE_KEY }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build --provenance=false --build-arg STRIPE_PUBLISHABLE_KEY --build-arg CLOUDFLARE_TURNSTILE_SITE_KEY \
+            --label org.opencontainers.image.source="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:latest" .
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:latest"
+          docker rmi "$IMAGE:$GITHUB_SHA"
+          docker logout ghcr.io
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Tailscale
@@ -17,4 +45,8 @@ jobs:
           tags: tag:ci
 
       - name: Deploy to server
-        run: ssh -o StrictHostKeyChecking=no john@debian-4gb-ash-1 'cd /var/www/youfoundmybag && ./deploy.sh'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | ssh -o StrictHostKeyChecking=accept-new john@debian-4gb-ash-1 \
+            "export DOCKER_CONFIG=\$(mktemp -d) && docker login ghcr.io -u $GITHUB_ACTOR --password-stdin >/dev/null && cd /var/www/youfoundmybag && ./deploy.sh; rc=\$?; rm -rf \$DOCKER_CONFIG; exit \$rc"

@@ -6,6 +6,7 @@ cd /var/www/youfoundmybag
 git fetch origin
 git reset --hard origin/master
 
-docker compose up --build -d
+docker compose pull app
+docker compose up -d
 
 docker image prune -f
